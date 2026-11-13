@@ -800,21 +800,12 @@
             console.log('[Payment] Starting checkout payload:', reqPayload);
 
             try {
-                let endpoint = '/.netlify/functions/create-order';
-                let response = await fetch(endpoint, {
+                const endpoint = '/api/create-order';
+                const response = await fetch(endpoint, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(reqPayload)
                 });
-
-                if (response.status === 404) {
-                    endpoint = '/api/create-order';
-                    response = await fetch(endpoint, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(reqPayload)
-                    });
-                }
 
                 let data;
                 try {

@@ -1,4 +1,5 @@
 const https = require('https');
+const { parseBody, cleanEnv } = require('./utils');
 
 module.exports = async (req, res) => {
   // CORS Headers
@@ -20,18 +21,22 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { courseId, courseName, amount, customerName, customerEmail, customerPhone } = req.body || {};
+    const body = parseBody(req);
+    const { courseId, courseName, amount, customerName, customerEmail, customerPhone } = body;
 
     if (!amount || !customerPhone) {
       return res.status(400).json({ error: 'Missing required fields: amount, customerPhone' });
     }
 
-    const appId = process.env.CASHFREE_APP_ID;
-    const secretKey = process.env.CASHFREE_SECRET_KEY;
-    const env = (process.env.CASHFREE_ENV || 'PRODUCTION').toUpperCase();
+    const appId = cleanEnv(process.env.CASHFREE_APP_ID);
+    const secretKey = cleanEnv(process.env.CASHFREE_SECRET_KEY);
+    const env = cleanEnv(process.env.CASHFREE_ENV, 'PRODUCTION').toUpperCase();
 
     if (!appId || !secretKey) {
-      return res.status(500).json({ error: 'Cashfree API credentials are not set in environment variables.' });
+      return res.status(500).json({
+        error: 'Cashfree API credentials are not set in environment variables.',
+        hint: 'Please set CASHFREE_APP_ID and CASHFREE_SECRET_KEY in your Vercel Project Settings → Environment Variables.'
+      });
     }
 
     const host = env === 'PRODUCTION' ? 'api.cashfree.com' : 'sandbox.cashfree.com';
@@ -67,32 +72,36 @@ module.exports = async (req, res) => {
       }
     };
 
-    const apiReq = https.request(options, (apiRes) => {
-      let data = '';
-      apiRes.on('data', (chunk) => {
-        data += chunk;
-      });
-      apiRes.on('end', () => {
-        try {
-          const parsed = JSON.parse(data);
-          if (apiRes.statusCode >= 200 && apiRes.statusCode < 300) {
-            return res.status(200).json(parsed);
-          } else {
-            return res.status(apiRes.statusCode).json(parsed);
+    return new Promise((resolve) => {
+      const apiReq = https.request(options, (apiRes) => {
+        let data = '';
+        apiRes.on('data', (chunk) => {
+          data += chunk;
+        });
+        apiRes.on('end', () => {
+          try {
+            const parsed = JSON.parse(data);
+            if (apiRes.statusCode >= 200 && apiRes.statusCode < 300) {
+              res.status(200).json(parsed);
+            } else {
+              res.status(apiRes.statusCode).json(parsed);
+            }
+          } catch (e) {
+            res.status(500).json({ error: 'Failed to parse Cashfree response', raw: data });
           }
-        } catch (e) {
-          return res.status(500).json({ error: 'Failed to parse Cashfree response', raw: data });
-        }
+          resolve();
+        });
       });
-    });
 
-    apiReq.on('error', (err) => {
-      console.error('Cashfree Request Error:', err);
-      return res.status(500).json({ error: err.message });
-    });
+      apiReq.on('error', (err) => {
+        console.error('Cashfree Request Error:', err);
+        res.status(500).json({ error: err.message });
+        resolve();
+      });
 
-    apiReq.write(payload);
-    apiReq.end();
+      apiReq.write(payload);
+      apiReq.end();
+    });
   } catch (err) {
     console.error('Server error:', err);
     res.status(500).json({ error: err.message });
