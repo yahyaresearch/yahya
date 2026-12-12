@@ -15,50 +15,39 @@ body.modal-open {
 .hero-connect-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.9rem;
-    padding: 0.8rem 1.35rem;
-    background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 12px;
+    gap: 0.75rem;
+    padding: 0.65rem 1.15rem;
+    background: #ffffff;
+    color: #09090b;
+    border: 1.5px solid #d4d4d8;
+    border-radius: 999px;
     cursor: pointer;
     text-align: left;
     font-family: var(--sans);
-    box-shadow: 0 10px 25px -5px rgba(76, 29, 149, 0.34), 0 4px 10px -2px rgba(91, 33, 182, 0.18);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 14px rgba(9, 9, 11, 0.06);
+    transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
     text-decoration: none;
 }
 
 .hero-connect-btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-    transform: skewX(-25deg);
-    transition: left 0.75s ease;
+    display: none;
 }
 
 .hero-connect-btn:hover {
-    transform: translateY(-2px) scale(1.01);
-    box-shadow: 0 16px 32px -6px rgba(76, 29, 149, 0.45), 0 6px 14px -3px rgba(91, 33, 182, 0.24);
-    background: linear-gradient(135deg, #3b0764 0%, #5b21b6 100%);
-}
-
-.hero-connect-btn:hover::before {
-    left: 140%;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(9, 9, 11, 0.1);
+    border-color: #09090b;
+    background: #fafafa;
 }
 
 .connect-icon-pulse {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(8px);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f4f4f5;
+    color: #09090b;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -91,21 +80,21 @@ body.modal-open {
 }
 
 .connect-btn-title {
-    font-size: 1.05rem;
+    font-size: 0.92rem;
     font-weight: 700;
-    color: #ffffff;
+    color: #09090b;
     letter-spacing: -0.01em;
 }
 
 .connect-btn-sub {
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.85);
-    font-weight: 400;
+    font-size: 0.74rem;
+    color: #52525b;
+    font-weight: 500;
 }
 
 .connect-arrow {
-    margin-left: 0.5rem;
-    color: rgba(255, 255, 255, 0.9);
+    margin-left: 0.25rem;
+    color: #09090b;
     transition: transform 0.2s ease;
 }
 
@@ -322,11 +311,11 @@ body.modal-open {
 }
 
 .cal-day-cell.selected {
-    background: var(--accent) !important;
+    background: #09090b !important;
     color: #ffffff !important;
     font-weight: 700;
-    box-shadow: 0 4px 12px rgba(91, 33, 182, 0.35);
-    border-color: var(--accent) !important;
+    box-shadow: 0 4px 12px rgba(9, 9, 11, 0.22);
+    border-color: #09090b !important;
 }
 
 .cal-day-cell.disabled {
@@ -434,10 +423,10 @@ body.modal-open {
 }
 
 .duration-pill.active {
-    background: var(--accent);
+    background: #09090b;
     color: #ffffff;
-    border-color: var(--accent);
-    box-shadow: 0 3px 10px rgba(91, 33, 182, 0.25);
+    border-color: #09090b;
+    box-shadow: 0 3px 10px rgba(9, 9, 11, 0.2);
 }
 
 /* Flexible timing reassurance banner */
@@ -502,9 +491,9 @@ body.modal-open {
 }
 
 .slot-btn.selected {
-    background: var(--accent);
+    background: #09090b;
     color: #ffffff;
-    border-color: var(--accent);
+    border-color: #09090b;
 }
 
 .slot-time-range {
@@ -713,13 +702,13 @@ body.modal-open {
     padding: 0.9rem;
     border-radius: 10px;
     border: none;
-    background: var(--accent);
+    background: #09090b;
     color: #ffffff;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 700;
     font-family: var(--sans);
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(91, 33, 182, 0.3);
+    box-shadow: 0 4px 14px rgba(9, 9, 11, 0.2);
     transition: all 0.2s ease;
     display: flex;
     align-items: center;
@@ -728,9 +717,9 @@ body.modal-open {
 }
 
 .booking-submit-btn:hover:not(:disabled) {
-    background: var(--accent-light);
+    background: #27272a;
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(91, 33, 182, 0.4);
+    box-shadow: 0 6px 18px rgba(9, 9, 11, 0.26);
 }
 
 .booking-submit-btn:disabled {
