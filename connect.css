@@ -9,22 +9,22 @@ body.modal-open {
 /* Hero Appointment CTA */
 .hero-connect-cta {
     grid-column: 1 / span 2;
-    margin: 0.85rem 0 1.25rem 0;
+    margin: 0;
 }
 
 .hero-connect-btn {
     display: inline-flex;
     align-items: center;
-    gap: 1rem;
-    padding: 0.85rem 1.4rem;
-    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    gap: 0.9rem;
+    padding: 0.8rem 1.35rem;
+    background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 12px;
     cursor: pointer;
     text-align: left;
     font-family: var(--sans);
-    box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.35), 0 4px 10px -2px rgba(29, 78, 216, 0.2);
+    box-shadow: 0 10px 25px -5px rgba(76, 29, 149, 0.34), 0 4px 10px -2px rgba(91, 33, 182, 0.18);
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     overflow: hidden;
@@ -45,8 +45,8 @@ body.modal-open {
 
 .hero-connect-btn:hover {
     transform: translateY(-2px) scale(1.01);
-    box-shadow: 0 16px 32px -6px rgba(29, 78, 216, 0.45), 0 6px 14px -3px rgba(29, 78, 216, 0.25);
-    background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+    box-shadow: 0 16px 32px -6px rgba(76, 29, 149, 0.45), 0 6px 14px -3px rgba(91, 33, 182, 0.24);
+    background: linear-gradient(135deg, #3b0764 0%, #5b21b6 100%);
 }
 
 .hero-connect-btn:hover::before {
@@ -147,7 +147,7 @@ body.modal-open {
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--accent);
-    box-shadow: 0 4px 10px rgba(29, 78, 216, 0.2);
+    box-shadow: 0 4px 10px rgba(91, 33, 182, 0.22);
 }
 
 .calendly-profile-info h3 {
@@ -325,7 +325,7 @@ body.modal-open {
     background: var(--accent) !important;
     color: #ffffff !important;
     font-weight: 700;
-    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+    box-shadow: 0 4px 12px rgba(91, 33, 182, 0.35);
     border-color: var(--accent) !important;
 }
 
@@ -437,17 +437,17 @@ body.modal-open {
     background: var(--accent);
     color: #ffffff;
     border-color: var(--accent);
-    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+    box-shadow: 0 3px 10px rgba(91, 33, 182, 0.25);
 }
 
 /* Flexible timing reassurance banner */
 .flexible-timing-banner {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
     border-radius: 10px;
     padding: 0.7rem 0.85rem;
     font-size: 0.78rem;
-    color: #1e40af;
+    color: #4c1d95;
     display: flex;
     align-items: flex-start;
     gap: 0.6rem;
@@ -458,7 +458,7 @@ body.modal-open {
 .flexible-timing-banner svg {
     flex-shrink: 0;
     margin-top: 1px;
-    color: #2563eb;
+    color: #6d28d9;
 }
 
 .slots-list {
@@ -498,7 +498,7 @@ body.modal-open {
     background: var(--bg3);
     color: var(--accent);
     transform: translateX(3px);
-    box-shadow: 0 4px 10px rgba(29, 78, 216, 0.08);
+    box-shadow: 0 4px 10px rgba(91, 33, 182, 0.1);
 }
 
 .slot-btn.selected {
@@ -719,7 +719,7 @@ body.modal-open {
     font-weight: 700;
     font-family: var(--sans);
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
+    box-shadow: 0 4px 14px rgba(91, 33, 182, 0.3);
     transition: all 0.2s ease;
     display: flex;
     align-items: center;
@@ -730,7 +730,7 @@ body.modal-open {
 .booking-submit-btn:hover:not(:disabled) {
     background: var(--accent-light);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.4);
+    box-shadow: 0 6px 18px rgba(91, 33, 182, 0.4);
 }
 
 .booking-submit-btn:disabled {
@@ -807,7 +807,7 @@ body.modal-open {
     object-fit: cover;
     border: 2px solid var(--accent);
     cursor: pointer;
-    box-shadow: 0 8px 18px rgba(29, 78, 216, 0.15);
+    box-shadow: 0 8px 18px rgba(91, 33, 182, 0.16);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
     user-select: none;
     -webkit-user-select: none;
@@ -815,7 +815,7 @@ body.modal-open {
 
 .about-photo-img:hover {
     transform: scale(1.04);
-    box-shadow: 0 12px 24px rgba(29, 78, 216, 0.25);
+    box-shadow: 0 12px 24px rgba(91, 33, 182, 0.26);
 }
 
 .about-photo-meta h4 {
@@ -1047,12 +1047,12 @@ body.modal-open {
 
 /* Tab 1: Push Notifications Banner */
 .push-banner-card {
-    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    background: linear-gradient(135deg, #3b0764 0%, #6d28d9 100%);
     color: #ffffff;
     border-radius: 16px;
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.4);
+    box-shadow: 0 10px 25px -5px rgba(76, 29, 149, 0.4);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1074,7 +1074,7 @@ body.modal-open {
 
 .push-action-btn {
     background: #ffffff;
-    color: #1d4ed8;
+    color: #5b21b6;
     border: none;
     padding: 0.85rem 1.5rem;
     border-radius: 10px;
