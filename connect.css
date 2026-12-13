@@ -1020,8 +1020,8 @@ body.modal-open {
 }
 
 .admin-tab-btn.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+    color: #09090b;
+    border-bottom-color: #09090b;
     background: #ffffff;
 }
 
@@ -1036,41 +1036,43 @@ body.modal-open {
 
 /* Tab 1: Push Notifications Banner */
 .push-banner-card {
-    background: linear-gradient(135deg, #3b0764 0%, #6d28d9 100%);
-    color: #ffffff;
+    background: linear-gradient(135deg, #faf8ff 0%, #f3efff 100%);
+    color: #09090b;
+    border: 1px solid #e4e4e7;
     border-radius: 16px;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    box-shadow: 0 10px 25px -5px rgba(76, 29, 149, 0.4);
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 25px -12px rgba(9, 9, 11, 0.12);
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: 1.25rem;
 }
 
 .push-banner-text h3 {
     margin: 0 0 0.4rem 0;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
+    color: #09090b;
 }
 
 .push-banner-text p {
     margin: 0;
     font-size: 0.88rem;
-    opacity: 0.9;
+    color: #3f3f46;
     max-width: 520px;
 }
 
 .push-action-btn {
-    background: #ffffff;
-    color: #5b21b6;
-    border: none;
-    padding: 0.85rem 1.5rem;
-    border-radius: 10px;
-    font-size: 0.95rem;
+    background: #09090b;
+    color: #ffffff;
+    border: 1px solid #09090b;
+    padding: 0.82rem 1.45rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 16px rgba(9, 9, 11, 0.16);
     transition: all 0.2s ease;
     display: flex;
     align-items: center;
@@ -1079,16 +1081,16 @@ body.modal-open {
 }
 
 .push-action-btn:hover {
-    background: #f8fafc;
-    transform: translateY(-2px);
+    background: #27272a;
+    transform: translateY(-1px);
 }
 
 .push-test-btn {
-    background: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    padding: 0.85rem 1.25rem;
-    border-radius: 10px;
+    background: #ffffff;
+    color: #09090b;
+    border: 1px solid #d4d4d8;
+    padding: 0.82rem 1.25rem;
+    border-radius: 999px;
     font-size: 0.88rem;
     font-weight: 600;
     cursor: pointer;
@@ -1097,7 +1099,8 @@ body.modal-open {
 }
 
 .push-test-btn:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background: #f4f4f5;
+    border-color: #09090b;
 }
 
 /* Diagnostics Badges */

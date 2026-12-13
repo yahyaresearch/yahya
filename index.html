@@ -1126,6 +1126,7 @@
                 <button class="nav-btn" onclick="showSection('clients')">Clients</button>
                 <button class="nav-btn" onclick="showSection('achievements')">Achievements</button>
                 <button class="nav-btn" onclick="showSection('blogs')">Blog</button>
+                <a href="/gateway.html" class="nav-btn" style="text-decoration:none;">Payment Demo</a>
             </div>
 
             <div class="nav-right-actions">
@@ -1155,6 +1156,7 @@
         <button class="nav-btn" onclick="showSection('clients')">Clients</button>
         <button class="nav-btn" onclick="showSection('achievements')">Achievements</button>
         <button class="nav-btn" onclick="showSection('blogs')">Blog</button>
+        <a href="/gateway.html" class="nav-btn" onclick="closeMobileMenu()" style="text-decoration:none; display:block;">Payment Gateway Demo</a>
         <a href="/CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf" class="nav-cv-btn" style="margin-top:0.75rem; justify-content:center; padding:0.65rem;">Download CV (PDF)</a>
     </div>
 
@@ -1848,6 +1850,16 @@
                     </div>
                 </div>
 
+                <!-- Cashfree Payment Gateway Integration Live Demo -->
+                <div class="project-card" data-cat="client web">
+                    <div class="project-svg-wrap"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="#ede9fe" stroke="#09090b" stroke-width="1.6"/><line x1="2" y1="10" x2="22" y2="10" stroke="#09090b" stroke-width="1.6"/><circle cx="17" cy="14.5" r="2" fill="#10b981"/></svg></div>
+                    <div class="project-body">
+                        <div class="project-tags-row"><span class="project-tag">Live Demo · Cashfree Payments · Modal Checkout</span></div>
+                        <div class="project-meta"><h3>Cashfree Payment Gateway — Live Integration Demo</h3><a href="/gateway.html" class="domain-live-link">gateway.html ↗</a></div>
+                        <p class="project-desc">Interactive live checkout demo powered by Cashfree Payments SDK v3 &amp; Vercel serverless order creation, supporting UPI, Cards &amp; instant email receipts.</p>
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -1866,7 +1878,7 @@
             <div class="calendly-wrapper">
                 <div class="calendly-topbar">
                     <div class="calendly-profile-chip">
-                        <img src="Yahya_Mundewadi.jpg" alt="Yahya Mundewadi" class="calendly-avatar" />
+                        <img src="Yahya_Mundewadi.jpg" alt="Yahya Mundewadi" class="calendly-avatar" id="connectSecretPhoto" style="cursor:pointer;" title="Yahya Mundewadi (Double-click or double-tap photo to open Admin Panel)" />
                         <div class="calendly-profile-info">
                             <h3>Yahya Mundewadi <span class="calendly-badge-verified"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Verified</span></h3>
                             <p>AI · Full-Stack · App Developer | Founder &amp; CTO</p>
@@ -2401,8 +2413,12 @@
             </div>
             <div class="admin-tab-content active" id="tabContent_push">
                 <div class="push-banner-card">
-                    <div class="push-banner-text"><h3>Real-Time Booking Notifications</h3><p>Receive instant OS-level push notifications whenever a new appointment is booked.</p><div id="pushStatusBadge" style="margin-top:0.6rem; font-size:0.85rem; font-weight:600;">Checking status...</div></div>
-                    <div style="display:flex; gap:0.75rem; flex-wrap:wrap;"><button type="button" class="push-action-btn" id="enablePushBtn" onclick="requestAndEnablePushNotifications()">Allow &amp; Enable Push Alerts</button><button type="button" class="push-test-btn" id="testPushBtn" onclick="sendTestPushNotification()">Send Test Alert</button></div>
+                    <div class="push-banner-text"><h3>Real-Time Booking Notifications</h3><p>Receive instant OS-level push notifications on your PWA / phone whenever someone sends an appointment request.</p><div id="pushStatusBadge" style="margin-top:0.6rem; font-size:0.85rem; font-weight:600;">Checking status...</div></div>
+                    <div style="display:flex; gap:0.75rem; flex-wrap:wrap;"><button type="button" class="push-action-btn" id="enablePushBtn" onclick="requestAndEnablePushNotifications()">Allow Notifications</button><button type="button" class="push-test-btn" id="testPushBtn" onclick="sendTestPushNotification()">Send Test Alert</button></div>
+                </div>
+                <div style="background:#ffffff; border:1px solid var(--border); border-radius:14px; padding:1.25rem; margin-bottom:1.25rem;">
+                    <h4 style="margin:0 0 0.45rem 0; font-size:1rem; color:var(--text);">PWA Push Notification Setup</h4>
+                    <p style="font-size:0.85rem; color:var(--text2); line-height:1.55;">Open <strong>yahya.in</strong> from your installed PWA app, double-tap your photo in <strong>Connect</strong> (or <strong>About</strong>), unlock with your PIN, and click <strong>Allow Notifications</strong> above to receive alerts on this device whenever a booking request arrives.</p>
                 </div>
                 <div style="margin-top:1.25rem; background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:1.25rem;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;"><h4 style="margin:0; font-size:1rem;">Vercel Environment Variables Diagnostics</h4><button type="button" class="booking-action-btn" onclick="checkVercelEnvDiagnostics()" style="padding:0.35rem 0.75rem;">Check Status</button></div>

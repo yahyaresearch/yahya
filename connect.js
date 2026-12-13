@@ -637,15 +637,22 @@ async function handleBookingSubmit(event) {
     }
 }
 
-// ── Secret Admin Gesture (Double-Click / Double-Tap on About Photo) ───────────
+// ── Secret Admin Gesture (Double-Click / Double-Tap on Appointment & About Photos) ──
 let lastPhotoTap = 0;
-function setupDoubleTapOnAboutPhoto() {
-    const photo = document.getElementById('aboutSecretPhoto');
+function triggerSecretAdminFromPhoto() {
+    if (CalendarState.adminToken || CalendarState.adminPin) {
+        openAdminPanel();
+    } else {
+        openPinModal();
+    }
+}
+
+function attachSecretPhotoGesture(photo) {
     if (!photo) return;
 
     photo.addEventListener('dblclick', (e) => {
         e.preventDefault();
-        openPinModal();
+        triggerSecretAdminFromPhoto();
     });
 
     photo.addEventListener('touchend', (e) => {
@@ -653,10 +660,15 @@ function setupDoubleTapOnAboutPhoto() {
         const tapLength = currentTime - lastPhotoTap;
         if (tapLength < 350 && tapLength > 0) {
             e.preventDefault();
-            openPinModal();
+            triggerSecretAdminFromPhoto();
         }
         lastPhotoTap = currentTime;
     });
+}
+
+function setupDoubleTapOnAboutPhoto() {
+    attachSecretPhotoGesture(document.getElementById('aboutSecretPhoto'));
+    attachSecretPhotoGesture(document.getElementById('connectSecretPhoto'));
 }
 
 // ── 6-Digit PIN Modal Logic ──────────────────────────────────────────────────
@@ -887,15 +899,21 @@ async function checkPushSubscriptionStatus() {
         if (sub) {
             if (statusText) statusText.innerHTML = '<span style="color:#10b981;">● Notifications Active on this Device</span>';
             if (btn) {
-                btn.textContent = '✅ Push Notifications Active';
+                btn.textContent = '✅ Notifications Allowed';
                 btn.style.background = '#ecfdf5';
                 btn.style.color = '#065f46';
+                btn.style.borderColor = '#a7f3d0';
             }
             return;
         }
     }
 
-    if (statusText) statusText.innerHTML = '<span style="color:#f59e0b;">● Push Notifications Disabled</span>';
+    if (statusText) statusText.innerHTML = '<span style="color:#b45309;">● Notifications Disabled — Tap Allow Notifications</span>';
+    if (btn) {
+        btn.textContent = 'Allow Notifications';
+        btn.style.background = '#09090b';
+        btn.style.color = '#ffffff';
+    }
 }
 
 async function requestAndEnablePushNotifications() {
