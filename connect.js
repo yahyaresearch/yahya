@@ -119,9 +119,47 @@ function generateSlotRanges(durationMins) {
     return ranges;
 }
 
-// Robust collision check: matches exact or overlapping intervals
+// Daily recurring unavailable windows in IST (minutes from midnight):
+// Night 12:00 AM - 7:00 AM, Morning 7:00 AM - 9:00 AM, Afternoon 1:00 PM - 1:30 PM, Evening 5:00 PM - 7:00 PM
+const DAILY_DEFAULT_BLOCKED_RANGES = [
+    [0, 420],      // 12:00 AM - 07:00 AM
+    [420, 540],    // 07:00 AM - 09:00 AM
+    [780, 810],    // 01:00 PM - 01:30 PM
+    [1020, 1140]   // 05:00 PM - 07:00 PM
+];
+
+function getNowInIST() {
+    const ist = new Date(Date.now() + 330 * 60 * 1000);
+    const yyyy = ist.getUTCFullYear();
+    const mm = String(ist.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(ist.getUTCDate()).padStart(2, '0');
+    const minutes = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+    return {
+        year: yyyy,
+        month: ist.getUTCMonth(),
+        day: ist.getUTCDate(),
+        dateStr: `${yyyy}-${mm}-${dd}`,
+        minutes
+    };
+}
+
+function isDefaultDailyBlockedRange(slotRange) {
+    if (!slotRange) return false;
+    return DAILY_DEFAULT_BLOCKED_RANGES.some(b => intervalsOverlap(slotRange, b));
+}
+
+// Robust collision check: matches past IST times, daily default blocked hours, admin blocks, or confirmed bookings
 function isSlotUnavailable(slotItem, dateStr) {
     const slotRange = [slotItem.startMinutes, slotItem.endMinutes];
+    const nowIST = getNowInIST();
+
+    if (dateStr < nowIST.dateStr || (dateStr === nowIST.dateStr && slotItem.startMinutes <= nowIST.minutes)) {
+        return { unavailable: true, reason: 'past', label: 'Time Passed' };
+    }
+
+    if (isDefaultDailyBlockedRange(slotRange)) {
+        return { unavailable: true, reason: 'default_booked', label: 'Booked' };
+    }
 
     const dayBlocked = CalendarState.blockedSlots.some(b => 
         b.slot_date === dateStr && (!b.time_slot || b.time_slot === '')
@@ -142,7 +180,7 @@ function isSlotUnavailable(slotItem, dateStr) {
         const bRange = parseSlotInterval(b.time_slot);
         return intervalsOverlap(slotRange, bRange);
     });
-    if (isBooked) return { unavailable: true, reason: 'booked', label: 'Not Available' };
+    if (isBooked) return { unavailable: true, reason: 'booked', label: 'Booked' };
 
     return { unavailable: false };
 }
@@ -342,14 +380,10 @@ async function fetchAvailabilityData() {
 
 // ── Calendar Rendering ───────────────────────────────────────────────────────
 function initCalendar() {
-    const today = new Date();
-    CalendarState.viewYear = today.getFullYear();
-    CalendarState.viewMonth = today.getMonth();
-
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, '0');
-    const dd = String(today.getDate()).padStart(2, '0');
-    CalendarState.selectedDate = `${yyyy}-${mm}-${dd}`;
+    const nowIST = getNowInIST();
+    CalendarState.viewYear = nowIST.year;
+    CalendarState.viewMonth = nowIST.month;
+    CalendarState.selectedDate = nowIST.dateStr;
 
     renderCalendarMonth();
     renderTimeSlots(CalendarState.selectedDate);
@@ -359,8 +393,8 @@ function initCalendar() {
 
     if (prevBtn) {
         prevBtn.addEventListener('click', () => {
-            const now = new Date();
-            if (CalendarState.viewYear === now.getFullYear() && CalendarState.viewMonth === now.getMonth()) {
+            const curIST = getNowInIST();
+            if (CalendarState.viewYear === curIST.year && CalendarState.viewMonth === curIST.month) {
                 return;
             }
             CalendarState.viewMonth--;
@@ -400,9 +434,9 @@ function renderCalendarMonth() {
         monthTitle.textContent = `${months[CalendarState.viewMonth]} ${CalendarState.viewYear}`;
     }
 
-    const now = new Date();
+    const nowIST = getNowInIST();
     if (prevBtn) {
-        prevBtn.disabled = (CalendarState.viewYear === now.getFullYear() && CalendarState.viewMonth === now.getMonth());
+        prevBtn.disabled = (CalendarState.viewYear === nowIST.year && CalendarState.viewMonth === nowIST.month);
     }
 
     grid.innerHTML = '';
@@ -416,7 +450,7 @@ function renderCalendarMonth() {
         grid.appendChild(empty);
     }
 
-    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const todayStr = nowIST.dateStr;
 
     for (let day = 1; day <= daysInMonth; day++) {
         const dateStr = `${CalendarState.viewYear}-${String(CalendarState.viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -425,8 +459,7 @@ function renderCalendarMonth() {
         dayCell.type = 'button';
         dayCell.textContent = day;
 
-        const cellDate = new Date(CalendarState.viewYear, CalendarState.viewMonth, day);
-        const isPast = cellDate < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const isPast = dateStr < todayStr;
 
         if (isPast) {
             dayCell.classList.add('disabled');
@@ -505,7 +538,7 @@ function renderTimeSlots(dateStr) {
                     <span class="slot-range-title">${slotItem.title}</span>
                     <span class="slot-range-duration">${slotItem.durationLabel}</span>
                 </div>
-                <span class="slot-status-tag" style="color:#64748b; background:#f1f5f9; font-weight:600;">Not Available</span>
+                <span class="slot-status-tag" style="color:#64748b; background:#f1f5f9; font-weight:600;">${status.label || 'Not Available'}</span>
             `;
         } else {
             btn.innerHTML = `
@@ -572,8 +605,22 @@ async function handleBookingSubmit(event) {
     const phone = phoneInput ? phoneInput.value.trim() : '';
     const message = messageInput ? messageInput.value.trim() : '';
 
-    if (!name || !email) {
-        alert('Please fill in your name and email address.');
+    if (!name || !email || !phone) {
+        alert('Please fill in your name, email address, and phone / WhatsApp number.');
+        return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        alert('Please enter a valid email address.');
+        if (emailInput) emailInput.focus();
+        return;
+    }
+
+    const phoneDigits = phone.replace(/[^0-9]/g, '');
+    if (phoneDigits.length < 8) {
+        alert('Please enter a valid phone / WhatsApp number (at least 8 digits).');
+        if (phoneInput) phoneInput.focus();
         return;
     }
 
@@ -612,10 +659,11 @@ async function handleBookingSubmit(event) {
                 const successDetails = document.getElementById('successDetailsSummary');
                 if (successDetails) {
                     successDetails.innerHTML = `
-                        <strong>Date:</strong> ${CalendarState.selectedDate}<br/>
-                        <strong>Time:</strong> ${CalendarState.selectedSlot}<br/>
-                        <strong>Name:</strong> ${name}<br/>
-                        <strong>Email:</strong> ${email}<br/>
+                        <strong>Date:</strong> ${escapeHtml(CalendarState.selectedDate)}<br/>
+                        <strong>Time:</strong> ${escapeHtml(CalendarState.selectedSlot)}<br/>
+                        <strong>Name:</strong> ${escapeHtml(name)}<br/>
+                        <strong>Email:</strong> ${escapeHtml(email)}<br/>
+                        <strong>Phone:</strong> ${escapeHtml(phone)}<br/>
                         <span style="display:inline-block; margin-top:0.5rem; color:#059669; font-weight:600;">
                             ✓ Flexible timing: You will receive meeting link and details from our team.
                         </span>
@@ -1057,6 +1105,9 @@ function renderAdminHourlyGrid() {
         });
 
         const card = document.createElement('div');
+        const nowIST = getNowInIST();
+        const isPast = selectedDate < nowIST.dateStr || (selectedDate === nowIST.dateStr && slotItem.startMinutes <= nowIST.minutes);
+        const isDefaultBlocked = isDefaultDailyBlockedRange(slotRange);
 
         if (booking) {
             card.className = 'admin-hour-card booked';
@@ -1066,6 +1117,22 @@ function renderAdminHourlyGrid() {
                     <span style="font-size:0.75rem; color:#065f46; background:#ecfdf5; font-weight:700; padding:0.25rem 0.55rem; border-radius:10px; border:1px solid #a7f3d0;">✓ Confirmed (${escapeHtml(booking.name || 'Client')})</span>
                     <button class="admin-hour-toggle btn-booked" type="button" disabled>Locked</button>
                 </div>
+            `;
+        } else if (isDefaultBlocked) {
+            card.className = 'admin-hour-card blocked';
+            card.innerHTML = `
+                <div class="admin-hour-time">${slotItem.title}</div>
+                <button class="admin-hour-toggle btn-booked" type="button" disabled title="Auto-blocked daily by default">
+                    Booked (Daily Default)
+                </button>
+            `;
+        } else if (isPast) {
+            card.className = 'admin-hour-card blocked';
+            card.innerHTML = `
+                <div class="admin-hour-time">${slotItem.title}</div>
+                <button class="admin-hour-toggle btn-booked" type="button" disabled>
+                    Time Passed
+                </button>
             `;
         } else if (isBlocked) {
             card.className = 'admin-hour-card blocked';

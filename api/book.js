@@ -1,7 +1,14 @@
 // api/book.js — Public Booking Submission with Instant Push Notification
 const webpush = require('web-push');
 const { getSupabaseClient } = require('./supabase');
-const { parseBody, cleanEnv, parseSlotInterval, intervalsOverlap } = require('./utils');
+const {
+  parseBody,
+  cleanEnv,
+  parseSlotInterval,
+  intervalsOverlap,
+  isDefaultDailyBlocked,
+  isPastSlotInIST
+} = require('./utils');
 
 const VAPID_PUBLIC_KEY = cleanEnv(process.env.VAPID_PUBLIC_KEY, 'BPN3I4uXoHfIr8rR9BirQFsp21iZ3bLOTv6V4mSsUV3LYOO0WuQ76yETVCWMjv3PyxmQvBGtAz2F8ZY3MrwM4Vs');
 const VAPID_PRIVATE_KEY = cleanEnv(process.env.VAPID_PRIVATE_KEY, 'NZPiBwvWtTqNYa83eh9CfuDaJvNg5ywlZfXPOAksAmQ');
@@ -30,14 +37,30 @@ module.exports = async (req, res) => {
     const body = parseBody(req);
     const { name, email, phone, message, booking_date, time_slot } = body;
 
-    if (!name || !email || !booking_date || !time_slot) {
-      return res.status(400).json({ error: 'Name, email, date, and time slot are required.' });
+    if (!name || !email || !phone || !booking_date || !time_slot) {
+      return res.status(400).json({ error: 'Name, email, phone number, date, and time slot are required.' });
     }
 
     // Basic email format validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return res.status(400).json({ error: 'Please enter a valid email address.' });
+    }
+
+    // Phone number validation (at least 8 digits)
+    const phoneDigits = String(phone).replace(/[^0-9]/g, '');
+    if (phoneDigits.length < 8) {
+      return res.status(400).json({ error: 'Please enter a valid phone / WhatsApp number.' });
+    }
+
+    // Reject past dates or passed time slots in IST
+    if (isPastSlotInIST(booking_date, time_slot)) {
+      return res.status(400).json({ error: 'This time slot has already passed. Please select an upcoming time.' });
+    }
+
+    // Reject daily default unavailable windows (12 AM - 9 AM, 1:00 PM - 1:30 PM, 5:00 PM - 7:00 PM)
+    if (isDefaultDailyBlocked(time_slot)) {
+      return res.status(409).json({ error: 'This time slot is unavailable daily. Please choose another available slot.' });
     }
 
     const supabase = getSupabaseClient();

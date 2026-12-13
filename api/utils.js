@@ -51,4 +51,47 @@ function intervalsOverlap(rangeA, rangeB) {
   return rangeA[0] < rangeB[1] && rangeA[1] > rangeB[0];
 }
 
-module.exports = { parseBody, cleanEnv, parseSlotInterval, intervalsOverlap };
+// Daily recurring unavailable windows in IST (minutes from midnight):
+// Night 12:00 AM - 7:00 AM, Morning 7:00 AM - 9:00 AM, Afternoon 1:00 PM - 1:30 PM, Evening 5:00 PM - 7:00 PM
+const DAILY_DEFAULT_BLOCKED_RANGES = [
+  [0, 420],      // 12:00 AM - 07:00 AM
+  [420, 540],    // 07:00 AM - 09:00 AM
+  [780, 810],    // 01:00 PM - 01:30 PM
+  [1020, 1140]   // 05:00 PM - 07:00 PM
+];
+
+function getNowInIST() {
+  const ist = new Date(Date.now() + 330 * 60 * 1000);
+  const yyyy = ist.getUTCFullYear();
+  const mm = String(ist.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(ist.getUTCDate()).padStart(2, '0');
+  const minutes = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  return { dateStr: `${yyyy}-${mm}-${dd}`, minutes };
+}
+
+function isDefaultDailyBlocked(slotStr) {
+  const range = parseSlotInterval(slotStr);
+  if (!range) return false;
+  return DAILY_DEFAULT_BLOCKED_RANGES.some(b => intervalsOverlap(range, b));
+}
+
+function isPastSlotInIST(dateStr, slotStr) {
+  if (!dateStr) return false;
+  const now = getNowInIST();
+  if (dateStr < now.dateStr) return true;
+  if (dateStr > now.dateStr) return false;
+  const range = parseSlotInterval(slotStr);
+  if (!range) return false;
+  return range[0] <= now.minutes;
+}
+
+module.exports = {
+  parseBody,
+  cleanEnv,
+  parseSlotInterval,
+  intervalsOverlap,
+  DAILY_DEFAULT_BLOCKED_RANGES,
+  getNowInIST,
+  isDefaultDailyBlocked,
+  isPastSlotInIST
+};
