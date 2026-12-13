@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#ffffff"/>
+  <line x1="36" y1="322" x2="364" y2="322" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Character holding mobile browser -->
+  <circle cx="116" cy="166" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <path d="M103 159c4-9 20-10 26 0-3-11-23-11-26 0z" fill="#1e293b"/>
+  <path d="M94 192c0-10 9-16 22-16s22 6 22 16v58H94v-58z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+  <path d="M138 206l28-14" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="99" y="250" width="13" height="72" fill="#475569" stroke="#1e293b" stroke-width="1.8"/>
+  <rect x="118" y="250" width="13" height="72" fill="#64748b" stroke="#1e293b" stroke-width="1.8"/>
+
+  <!-- Mobile Phone with Privacy Shield -->
+  <rect x="164" y="138" width="66" height="114" rx="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+  <rect x="172" y="150" width="50" height="86" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <path d="M197 166l18 8v12c0 11-7.5 19.5-18 22.5-10.5-3-18-11.5-18-22.5v-12l18-8z" fill="#ddd6fe" stroke="#5b21b6" stroke-width="1.8"/>
+  <path d="M190 187l5 5 10-10" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Flowing arrows to Framed AR Wall Art Preview -->
+  <path d="M234 176 C254 156, 266 152, 282 152" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M234 202 C254 214, 266 218, 282 214" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="5 5"/>
+
+  <!-- Wall Art Frame + Camera AR Box -->
+  <rect x="276" y="110" width="84" height="106" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <rect x="286" y="120" width="64" height="62" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <circle cx="304" cy="138" r="7" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.4"/>
+  <polyline points="288,180 308,154 326,170 336,160 348,180" fill="#ddd6fe" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="292" y="192" width="52" height="12" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+</svg>
+
