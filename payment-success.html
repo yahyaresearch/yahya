@@ -16,7 +16,7 @@
     <meta http-equiv="Expires" content="0" />
     <link rel="icon" type="image/jpeg" href="favicon.jpg" />
     <script>
-        if ('serviceWorker' in navigator) {
+        if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('/sw.js').then((reg) => {
                     console.log('[SW] Service Worker Registered:', reg.scope);
@@ -286,14 +286,14 @@
 
     <div class="nav-wrap">
         <nav class="navbar">
-            <a href="/" class="nav-logo">
+            <a href="index.html" class="nav-logo">
                 <span class="nav-logo-mark">Y</span>
                 <span>Yahya Mundewadi</span>
             </a>
             <div class="nav-links">
-                <a href="/" class="nav-btn">Profile</a>
-                <a href="/connect" class="nav-btn">Connect</a>
-                <a href="/gateway.html" class="nav-btn">Payment Gateway Demo</a>
+                <a href="index.html" class="nav-btn">Profile</a>
+                <a href="index.html#connect" class="nav-btn">Connect</a>
+                <a href="gateway.html" class="nav-btn">Payment Gateway Demo</a>
             </div>
         </nav>
     </div>

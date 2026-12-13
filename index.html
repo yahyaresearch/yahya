@@ -19,16 +19,22 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <base href="/" />
-    <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
-    <link rel="manifest" href="/manifest.json" />
+    <script>
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            var baseEl = document.createElement('base');
+            baseEl.href = '/';
+            document.head.appendChild(baseEl);
+        }
+    </script>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+    <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#09090b" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="stylesheet" href="/connect.css" />
+    <link rel="stylesheet" href="connect.css" />
     <script>
-        if ('serviceWorker' in navigator) {
+        if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('/sw.js').then((reg) => {
                     reg.update();
@@ -463,40 +469,106 @@
             .hero-avatar { width: 76px; height: 76px; border-radius: 16px; border-width: 2px; }
         }
 
-        /* Companies & Freelance Strip */
-        .hero-ventures-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
+        /* Single Unified Founder & Companies Box */
+        .hero-ventures-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 0.85rem 1rem;
             margin-bottom: 1.05rem;
         }
 
-        .venture-pill {
-            display: inline-flex;
+        .hero-ventures-head {
+            display: flex;
             align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
             gap: 0.4rem;
-            padding: 0.38rem 0.72rem;
-            border-radius: 999px;
-            background: #ffffff;
-            border: 1px solid var(--border);
-            text-decoration: none;
-            color: var(--text);
-            font-size: 0.78rem;
-            font-weight: 600;
-            transition: border-color 0.18s ease, transform 0.18s ease;
-            cursor: pointer;
+            padding-bottom: 0.65rem;
+            margin-bottom: 0.7rem;
+            border-bottom: 1px solid #f0eef6;
         }
 
-        .venture-pill:hover { border-color: var(--text); transform: translateY(-1px); }
-
-        .venture-pill .v-role {
+        .hero-ventures-label {
             font-family: var(--mono);
-            font-size: 0.66rem;
+            font-size: 0.7rem;
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
             color: var(--accent);
             background: var(--bg3);
-            padding: 0.1rem 0.42rem;
+            padding: 0.18rem 0.58rem;
             border-radius: 999px;
+        }
+
+        .hero-freelance-tag {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text2);
+        }
+
+        .hero-ventures-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .venture-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            padding-right: 0.65rem;
+            border-right: 1px solid #f0eef6;
+            min-width: 0;
+        }
+
+        .venture-col:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .venture-name {
+            font-family: var(--display);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.25;
+        }
+
+        .venture-role-tag {
+            font-size: 0.73rem;
+            font-weight: 500;
+            color: var(--text3);
+        }
+
+        .venture-site-link {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            margin-top: 0.12rem;
+            word-break: break-word;
+        }
+
+        .venture-site-link:hover { text-decoration: underline; color: var(--text); }
+
+        @media (max-width: 680px) {
+            .hero-ventures-grid {
+                grid-template-columns: 1fr;
+                gap: 0.55rem;
+            }
+            .venture-col {
+                border-right: none;
+                padding-right: 0;
+                padding-bottom: 0.55rem;
+                border-bottom: 1px dashed #eceaf3;
+            }
+            .venture-col:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
         }
 
         /* Clean Black & White Buttons ONLY */
@@ -1126,11 +1198,11 @@
                 <button class="nav-btn" onclick="showSection('clients')">Clients</button>
                 <button class="nav-btn" onclick="showSection('achievements')">Achievements</button>
                 <!-- <button class="nav-btn" onclick="showSection('blogs')">Blog</button> -->
-                <a href="/gateway.html" class="nav-btn" style="text-decoration:none;">Payment Gateway Demo</a>
+                <a href="gateway.html" class="nav-btn" style="text-decoration:none;">Payment Gateway Demo</a>
             </div>
 
             <div class="nav-right-actions">
-                <a href="/CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf" class="nav-cv-btn" title="Download CV PDF">
+                <a href="CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf" class="nav-cv-btn" title="Download CV PDF">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     <span>Download CV</span>
                 </a>
@@ -1156,8 +1228,8 @@
         <button class="nav-btn" onclick="showSection('clients')">Clients</button>
         <button class="nav-btn" onclick="showSection('achievements')">Achievements</button>
         <!-- <button class="nav-btn" onclick="showSection('blogs')">Blog</button> -->
-        <a href="/gateway.html" class="nav-btn" onclick="closeMobileMenu()" style="text-decoration:none; display:block;">Payment Gateway Demo</a>
-        <a href="/CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf" class="nav-cv-btn" style="margin-top:0.75rem; justify-content:center; padding:0.65rem;">Download CV (PDF)</a>
+        <a href="gateway.html" class="nav-btn" onclick="closeMobileMenu()" style="text-decoration:none; display:block;">Payment Gateway Demo</a>
+        <a href="CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf" class="nav-cv-btn" style="margin-top:0.75rem; justify-content:center; padding:0.65rem;">Download CV (PDF)</a>
     </div>
 
     <!-- ── FLOATING SIDE BUTTONS: GMAIL + WHATSAPP (EXACT OFFICIAL ICONS) ─ -->
@@ -1189,8 +1261,6 @@
             <div class="hero-shell">
                 <div class="hero-badges-row">
                     <span class="hero-badge"><span class="hero-badge-dot"></span> Available for Full-Time Role</span>
-                    <span class="hero-badge-soft">Open to Freelance &amp; CTO Advisory</span>
-                    <span class="hero-badge-soft">#1 Solapur Dev on Google</span>
                 </div>
 
                 <!-- Name First + Compact Photo Beside It (Zero Ring Animation) -->
@@ -1198,24 +1268,37 @@
                     <div class="hero-title-group">
                         <h1>Yahya <span class="serif-italic">Mundewadi</span></h1>
                         <p class="hero-role">
-                            <strong>AI · Full Stack · App Developer</strong><br />
-                            Founder &amp; CTO, <strong>Citizen Softwares Pvt. Ltd.</strong> · Founder, <strong>Linkal AI</strong> &amp; <strong>Dominal Technology</strong>
+                            <strong>AI · Full Stack · Software &amp; Apps</strong>
                         </p>
                     </div>
                     <img src="Yahya_Mundewadi.jpg" alt="Yahya Mundewadi" class="hero-avatar" onerror="this.style.display='none'" />
                 </div>
 
-                <!-- Companies Created & Freelance Bar -->
-                <div class="hero-ventures-bar">
-                    <a href="https://citizensoftwares.com" target="_blank" class="venture-pill"><span class="v-role">CTO</span> Citizen Softwares Pvt. Ltd.</a>
-                    <a href="https://linkal.in" target="_blank" class="venture-pill"><span class="v-role">Founder</span> Linkal AI</a>
-                    <a href="https://dominal.in" target="_blank" class="venture-pill"><span class="v-role">Founder</span> Dominal Tech</a>
-                    <button type="button" onclick="showSection('clients')" class="venture-pill"><span class="v-role">Freelance</span> 100+ Global Clients →</button>
+                <!-- Single Box: Founder Header + 3 Companies & Websites + Freelance Work -->
+                <div class="hero-ventures-box">
+                    <div class="hero-ventures-head">
+                        <span class="hero-ventures-label">Founder · Companies Created</span>
+                        <span class="hero-freelance-tag">100+ Clients / Freelance Work</span>
+                    </div>
+                    <div class="hero-ventures-grid">
+                        <div class="venture-col">
+                            <span class="venture-name">Citizen Softwares Pvt. Ltd.</span>
+                            <a href="https://citizensoftwares.com" target="_blank" rel="noopener noreferrer" class="venture-site-link">citizensoftwares.com ↗</a>
+                        </div>
+                        <div class="venture-col">
+                            <span class="venture-name">Linkal AI</span>
+                            <a href="https://linkal.in" target="_blank" rel="noopener noreferrer" class="venture-site-link">linkal.in ↗</a>
+                        </div>
+                        <div class="venture-col">
+                            <span class="venture-name">Dominal Technology</span>
+                            <a href="https://dominal.in" target="_blank" rel="noopener noreferrer" class="venture-site-link">dominal.in ↗</a>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Clean Black & White Buttons -->
                 <div class="hero-primary-ctas">
-                    <a href="/CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf" class="btn-black-pill">
+                    <a href="CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf" class="btn-black-pill">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                         Download CV
                     </a>
@@ -1287,7 +1370,7 @@
             <div class="vector-showcase-card">
                 <div class="vector-showcase-title">Full-Stack, Mobile &amp; AI Engineering</div>
                 <div class="vector-showcase-sub">Python, JS/TS, React, Kotlin &amp; AI pipelines turned into live products, 8-district SaaS &amp; global client solutions</div>
-                <img src="/assets/illustrations/tech-expertise.jpg" alt="Yahya Mundewadi software and AI engineering expertise illustration" class="vector-scene-img" loading="eager" />
+                <img src="assets/illustrations/tech-expertise.jpg" alt="Yahya Mundewadi software and AI engineering expertise illustration" class="vector-scene-img" loading="eager" />
             </div>
 
             <!-- STATS STRIP -->
@@ -1482,7 +1565,7 @@
                 </div>
             </div>
             <div class="social-row" style="margin-bottom:1.1rem;">
-                <a href="/CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf" class="social-link" style="background:#09090b; color:#fff; border-color:#09090b;">Download CV</a>
+                <a href="CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf" class="social-link" style="background:#09090b; color:#fff; border-color:#09090b;">Download CV</a>
                 <a href="https://citizensoftwares.com" target="_blank" class="social-link">citizensoftwares.com</a>
                 <a href="https://linkal.in" target="_blank" class="social-link">linkal.in</a>
                 <a href="https://dominal.in" target="_blank" class="social-link">dominal.in</a>
@@ -1855,7 +1938,7 @@
                     <div class="project-svg-wrap"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="#ede9fe" stroke="#09090b" stroke-width="1.6"/><line x1="2" y1="10" x2="22" y2="10" stroke="#09090b" stroke-width="1.6"/><circle cx="17" cy="14.5" r="2" fill="#10b981"/></svg></div>
                     <div class="project-body">
                         <div class="project-tags-row"><span class="project-tag">Live Demo · Cashfree Payments · Modal Checkout</span></div>
-                        <div class="project-meta"><h3>Cashfree Payment Gateway — Live Integration Demo</h3><a href="/gateway.html" class="domain-live-link">gateway.html ↗</a></div>
+                        <div class="project-meta"><h3>Cashfree Payment Gateway — Live Integration Demo</h3><a href="gateway.html" class="domain-live-link">gateway.html ↗</a></div>
                         <p class="project-desc">Interactive live checkout demo powered by Cashfree Payments SDK v3 &amp; Vercel serverless order creation, supporting UPI, Cards &amp; instant email receipts.</p>
                     </div>
                 </div>
@@ -2038,62 +2121,62 @@
             <div class="achievements-list">
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-judge.jpg" alt="Judge at Edureka &amp; IIT Bombay Startup Ideas Program" class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-judge.jpg" alt="Judge at Edureka &amp; IIT Bombay Startup Ideas Program" class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">Startup Ideas Program — Judge / Jury Member</div><div class="ach-desc">Invited to judge a startup ideas program conducted by Edureka in association with <strong>IIT Bombay</strong>.</div><div class="ach-year">2026 · Edureka &amp; IIT Bombay</div></div>
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-rank1.jpg" alt="#1 Verified Software Developer in Solapur District" class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-rank1.jpg" alt="#1 Verified Software Developer in Solapur District" class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">#1 Software Developer in Solapur District</div><div class="ach-desc">Ranked #1 verified software developer in the region on Google Search and <code>solapursoftwaredevelopers.us.cc</code>.</div><div class="ach-year">2024–2026 · Google Search</div></div>
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-cto.jpg" alt="Founder and CTO at Citizen Softwares Pvt. Ltd." class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-cto.jpg" alt="Founder and CTO at Citizen Softwares Pvt. Ltd." class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">Founder &amp; CTO — Citizen Softwares Pvt. Ltd.</div><div class="ach-desc">Scaled School ERP &amp; mobile app across 8 districts in Karnataka &amp; Maharashtra + Civil Builders mobile software.</div><div class="ach-year"><a href="https://citizensoftwares.com" target="_blank">citizensoftwares.com</a></div></div>
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-linkal.jpg" alt="Founder of Linkal AI 1-minute website builder" class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-linkal.jpg" alt="Founder of Linkal AI 1-minute website builder" class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">Founder — Linkal AI</div><div class="ach-desc">Built India's 1-minute website builder used by 300+ businesses &amp; hotels, architected for 10M+ websites &amp; subdomains.</div><div class="ach-year"><a href="https://linkal.in" target="_blank">linkal.in</a></div></div>
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-research.jpg" alt="International Research Paper on AI Mathematics Chatbot" class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-research.jpg" alt="International Research Paper on AI Mathematics Chatbot" class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">International Research Paper — AI Mathematics Chatbot</div><div class="ach-desc">Published international research detailing architecture and implementation of a mathematical AI helper for engineering students.</div><div class="ach-year">Published International Research</div></div>
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-academic.jpg" alt="10 SGPA Final Semester BTech CSE" class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-academic.jpg" alt="10 SGPA Final Semester BTech CSE" class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">10 SGPA / 93% Final Semester — BTech CSE</div><div class="ach-desc">Graduated VVPIET Solapur with 10 SGPA in final semester, 7.5 CGPA overall, and zero backlogs across all 8 semesters.</div><div class="ach-year">2026 · VVPIET Solapur</div></div>
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-railway.jpg" alt="Indian Central Railway Official Project Commission" class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-railway.jpg" alt="Indian Central Railway Official Project Commission" class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">Indian Central Railway — Official Commission</div><div class="ach-desc">Commissioned to build a promotions exam portal and notes ecosystem serving thousands of railway employees.</div><div class="ach-year">2024–25 · Govt. of India</div></div>
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-pydefine.jpg" alt="pydefine 15000+ Downloads on PyPI" class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-pydefine.jpg" alt="pydefine 15000+ Downloads on PyPI" class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">pydefine — 15,000+ Downloads on PyPI</div><div class="ach-desc">Released open-source Python error explainer across 88+ exception types reaching 15,000+ downloads worldwide.</div><div class="ach-year"><a href="https://pypi.org/project/pydefine" target="_blank">pypi.org/project/pydefine</a></div></div>
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-clients.svg" alt="100+ Indian and International Clients" class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-clients.svg" alt="100+ Indian and International Clients" class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">100+ Indian &amp; International Clients</div><div class="ach-desc">Delivered CRM/ERP, AI &amp; mobile systems globally including Harvard University (USA) and Sari Al Mesk Hotel (Saudi Arabia).</div><div class="ach-year">India · USA · Saudi Arabia</div></div>
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-ventures.jpg" alt="Built 3 Tech Firms and 10+ Live AI Products" class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-ventures.jpg" alt="Built 3 Tech Firms and 10+ Live AI Products" class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">Built 3 Tech Firms &amp; 10+ Live AI Products</div><div class="ach-desc">Founded Dominal Technology, Citizen Softwares Pvt. Ltd. &amp; Linkal AI; helped two firms scale tech platforms.</div><div class="ach-year">2023–2026 · Startup Founder</div></div>
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-tnp.jpg" alt="Head Training and Placement Coordinator VVPIET" class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-tnp.jpg" alt="Head Training and Placement Coordinator VVPIET" class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">Head Training &amp; Placement Coordinator — VVPIET</div><div class="ach-desc">Served as Head Student T&amp;P Coordinator organizing multiple campus placement drives and building the VVPIET digital ecosystem (2,000+ students).</div><div class="ach-year">2023–2024 · VVPIET Solapur</div></div>
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="/assets/illustrations/ach-shadow-walltone.svg" alt="Shadow Browser and Walltone AR Partner" class="ach-illust-img" loading="lazy" /></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-shadow-walltone.svg" alt="Shadow Browser and Walltone AR Partner" class="ach-illust-img" loading="lazy" /></div>
                     <div><div class="ach-title">Shadow Browser, Walltone Partner &amp; Kiran Academy</div><div class="ach-desc">Launched Shadow Browser (24 privacy features), became tech business partner for Walltone.in (AI Cam), and selected for Kiran Academy Pune.</div><div class="ach-year">2024–2025</div></div>
                 </div>
 
@@ -2124,7 +2207,7 @@
     </div>
 
     <footer class="site-footer">
-        <strong>Yahya Mundewadi</strong> · AI, Full Stack &amp; App Developer · <a href="https://citizensoftwares.com" target="_blank">Citizen Softwares Pvt. Ltd.</a> · <a href="https://linkal.in" target="_blank">Linkal AI</a> · <a href="https://dominal.in" target="_blank">Dominal Tech</a> · <a href="/CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf">Download CV</a>
+        <strong>Yahya Mundewadi</strong> · AI, Full Stack &amp; App Developer · <a href="https://citizensoftwares.com" target="_blank">Citizen Softwares Pvt. Ltd.</a> · <a href="https://linkal.in" target="_blank">Linkal AI</a> · <a href="https://dominal.in" target="_blank">Dominal Tech</a> · <a href="CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf">Download CV</a>
     </footer>
 
     <!-- ── BLOG POPUP MODAL ────────────────────────────────────────────── -->
@@ -2193,7 +2276,7 @@
             document.querySelectorAll('.nav-btn').forEach(b => {
                 if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) b.classList.add('active');
             });
-            if (pushState) {
+            if (pushState && window.location.protocol !== 'file:') {
                 let targetUrl = '/';
                 if (id === 'connect') targetUrl = `/${getAppointmentSlug()}`;
                 else if (id !== 'profile') targetUrl = `/${id}`;
@@ -2234,8 +2317,10 @@
         if (initialRoute === 'admin') showSection('connect', false);
         else {
             showSection(initialRoute, false);
-            const targetUrl = (initialRoute === 'connect') ? `/${getAppointmentSlug()}` : (initialRoute === 'profile' ? '/' : `/${initialRoute}`);
-            history.replaceState({ sectionId: initialRoute }, "", targetUrl);
+            if (window.location.protocol !== 'file:') {
+                const targetUrl = (initialRoute === 'connect') ? `/${getAppointmentSlug()}` : (initialRoute === 'profile' ? '/' : `/${initialRoute}`);
+                history.replaceState({ sectionId: initialRoute }, "", targetUrl);
+            }
         }
 
         function openMobileMenu() {
@@ -2455,7 +2540,7 @@
         </div>
     </div>
 
-    <script src="/connect.js"></script>
+    <script src="connect.js"></script>
 </body>
 
 </html>
