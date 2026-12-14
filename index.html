@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yahya Mundewadi — AI, Full Stack &amp; App Developer | Founder &amp; CTO</title>
+    <title>Yahya Mundewadi — AI, Full Stack &amp; App Developer | CTO &amp; Founder</title>
     <meta name="description"
-        content="Yahya Mundewadi — AI, Full Stack &amp; App Developer. Founder &amp; CTO of Citizen Softwares Pvt. Ltd., Founder of Linkal AI &amp; Dominal Technology. 10+ live AI products, 15,000+ PyPI downloads (pydefine), 100+ clients worldwide." />
-    <meta property="og:title" content="Yahya Mundewadi — AI, Full Stack &amp; App Developer | Founder &amp; CTO" />
+        content="Yahya Mundewadi — AI, Full Stack &amp; App Developer. Chief Technology Officer (CTO) at Citizen Softwares Pvt. Ltd., Founder of Linkal AI &amp; Dominal Technology. 10+ live AI products, 15,000+ PyPI downloads (pydefine), 100+ clients worldwide." />
+    <meta property="og:title" content="Yahya Mundewadi — AI, Full Stack &amp; App Developer | CTO &amp; Founder" />
     <meta property="og:description" content="Available for Full-Time Roles &amp; Freelance. Building AI products, SaaS ERP/CRM systems, mobile apps &amp; websites." />
     <meta property="og:url" content="https://yahya.in" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -469,6 +469,47 @@
             .hero-avatar { width: 76px; height: 76px; border-radius: 16px; border-width: 2px; }
         }
 
+        /* Current Role Banner Above Companies Box */
+        .hero-current-role {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0.68rem 0.95rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.85rem;
+            color: var(--text2);
+            line-height: 1.45;
+        }
+
+        .hero-current-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+            flex-shrink: 0;
+        }
+
+        .hero-current-role strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .hero-current-role a {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .hero-current-role a:hover {
+            text-decoration: underline;
+            color: var(--text);
+        }
+
         /* Single Unified Founder & Companies Box */
         .hero-ventures-box {
             background: #ffffff;
@@ -510,7 +551,7 @@
 
         .hero-ventures-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 0.75rem;
         }
 
@@ -623,38 +664,44 @@
             gap: 0.45rem;
         }
 
-        /* Crisp Compact Hero Highlights */
+        /* Crisp Single-Line Hero Highlights */
         .hero-highlights {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 0.6rem;
-            margin-top: 1.2rem;
-            padding-top: 1.15rem;
+            grid-template-columns: 1fr;
+            gap: 0.45rem;
+            margin-top: 1.1rem;
+            padding-top: 1rem;
             border-top: 1px solid var(--border);
         }
 
         .hero-hl-item {
             display: flex;
-            align-items: flex-start;
-            gap: 0.6rem;
-            background: rgba(255, 255, 255, 0.85);
+            align-items: center;
+            gap: 0.65rem;
+            background: rgba(255, 255, 255, 0.92);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 0.68rem 0.82rem;
-            font-size: 0.81rem;
+            border-radius: 11px;
+            padding: 0.54rem 0.85rem;
+            font-size: 0.82rem;
             color: var(--text2);
-            line-height: 1.42;
+            line-height: 1.4;
         }
 
         .hero-hl-item svg {
-            width: 16px;
-            height: 16px;
+            width: 15px;
+            height: 15px;
             color: var(--accent);
             flex-shrink: 0;
-            margin-top: 2px;
         }
 
-        .hero-hl-item strong { color: var(--text); }
+        .hero-hl-item strong {
+            color: var(--text);
+            font-weight: 700;
+            background: #f3effe;
+            padding: 0.04rem 0.3rem;
+            border-radius: 5px;
+        }
+
         .hero-hl-item a { color: var(--text); font-weight: 700; text-decoration: underline; }
 
         .hero-scale-box {
@@ -704,6 +751,100 @@
             border-radius: 14px;
             mix-blend-mode: multiply;
             animation: vecFloat 4.8s ease-in-out infinite;
+        }
+
+        /* ── MAIN PAGE EXPERIENCE ─────────────────────────────────────── */
+        .exp-list {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .exp-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.15rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .exp-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -16px rgba(9, 9, 11, 0.14); }
+
+        .exp-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .exp-role-title {
+            font-family: var(--display);
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.25;
+        }
+
+        .exp-org-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text2);
+            margin-top: 0.15rem;
+        }
+
+        .exp-org-row a {
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .exp-org-row a:hover { text-decoration: underline; color: var(--text); }
+
+        .exp-meta-right {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .exp-type-badge {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--bg3);
+            padding: 0.2rem 0.58rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .exp-type-badge.job {
+            color: #09090b;
+            background: #f4f4f5;
+            border: 1px solid var(--border2);
+        }
+
+        .exp-period {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--text3);
+            font-weight: 600;
+        }
+
+        .exp-desc {
+            font-size: 0.84rem;
+            color: var(--text2);
+            line-height: 1.5;
         }
 
         /* ── STATS STRIP ──────────────────────────────────────────────── */
@@ -1274,7 +1415,13 @@
                     <img src="Yahya_Mundewadi.jpg" alt="Yahya Mundewadi" class="hero-avatar" onerror="this.style.display='none'" />
                 </div>
 
-                <!-- Single Box: Founder Header + 3 Companies & Websites + Freelance Work -->
+                <!-- Currently Working As CTO Banner Above Companies Box -->
+                <div class="hero-current-role">
+                    <span class="hero-current-dot"></span>
+                    <span>Currently working as <strong>Chief Technology Officer (CTO)</strong> at <a href="https://citizensoftwares.com" target="_blank" rel="noopener noreferrer">Citizen Softwares Pvt. Ltd. ↗</a></span>
+                </div>
+
+                <!-- Single Box: Founder Header + 2 Founded Companies & Websites + Freelance Work -->
                 <div class="hero-ventures-box">
                     <div class="hero-ventures-head">
                         <span class="hero-ventures-label">Founder · Companies Created</span>
@@ -1282,16 +1429,12 @@
                     </div>
                     <div class="hero-ventures-grid">
                         <div class="venture-col">
-                            <span class="venture-name">Citizen Softwares Pvt. Ltd.</span>
-                            <a href="https://citizensoftwares.com" target="_blank" rel="noopener noreferrer" class="venture-site-link">citizensoftwares.com ↗</a>
+                            <span class="venture-name">Dominal Technology</span>
+                            <a href="https://dominal.in" target="_blank" rel="noopener noreferrer" class="venture-site-link">dominal.in ↗</a>
                         </div>
                         <div class="venture-col">
                             <span class="venture-name">Linkal AI</span>
                             <a href="https://linkal.in" target="_blank" rel="noopener noreferrer" class="venture-site-link">linkal.in ↗</a>
-                        </div>
-                        <div class="venture-col">
-                            <span class="venture-name">Dominal Technology</span>
-                            <a href="https://dominal.in" target="_blank" rel="noopener noreferrer" class="venture-site-link">dominal.in ↗</a>
                         </div>
                     </div>
                 </div>
@@ -1324,45 +1467,107 @@
                     <button type="button" onclick="showSection('skills')" class="btn-outline">Technical Skills</button>
                 </div>
 
-                <!-- Concise All-Inclusive Highlights (Old + New Points Kept Cleanly) -->
+                <!-- Single-Line Plain-Word Hero Highlights -->
                 <div class="hero-highlights">
                     <div class="hero-hl-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M13 7l6 3v11"/></svg>
-                        <div><strong>3 Companies Built:</strong> <a href="https://citizensoftwares.com" target="_blank">Citizen Softwares</a> (CTO), <a href="https://linkal.in" target="_blank">Linkal AI</a> &amp; <a href="https://dominal.in" target="_blank">Dominal Tech</a>.</div>
+                        <div>Serving as <strong>CTO</strong> at <a href="https://citizensoftwares.com" target="_blank">Citizen Softwares</a> and founded <strong>2 companies</strong> (<a href="https://dominal.in" target="_blank">Dominal Tech</a> &amp; <a href="https://linkal.in" target="_blank">Linkal AI</a>)</div>
                     </div>
                     <div class="hero-hl-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
-                        <div><strong>10+ Live AI Products:</strong> Linkal AI, YahuFlow, AI Call Agent, Company Brain, Job Search AI &amp; AI PPT Maker.</div>
+                        <div>Built <strong>10+ live AI products</strong> including Linkal AI, YahuFlow, AI Call Agent, Company Brain, Job Search AI &amp; PPT Maker</div>
                     </div>
                     <div class="hero-hl-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                        <div><strong>PyPI Open Source (<a href="https://pypi.org/project/pydefine/" target="_blank">pydefine</a>):</strong> <strong>15,000+ Downloads</strong> worldwide · 88+ Python exceptions.</div>
+                        <div>Created own <strong>Python library</strong> (<a href="https://pypi.org/project/pydefine/" target="_blank">pydefine</a>) with <strong>15,000+ users</strong> worldwide covering 88+ Python exceptions</div>
                     </div>
                     <div class="hero-hl-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
-                        <div><strong>8-District SaaS &amp; Builders App:</strong> School ERP (Karnataka &amp; Maharashtra) + Civil Builders mobile app.</div>
+                        <div>Scaled a <strong>School ERP &amp; app across 8 districts</strong> in Karnataka &amp; Maharashtra plus a Civil Builders mobile app</div>
                     </div>
                     <div class="hero-hl-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
-                        <div><strong>100+ Clients Worldwide:</strong> Harvard University (USA), Saudi Arabia, Indian Central Railway &amp; 2 firms scaled.</div>
+                        <div>Worked with <strong>100+ clients worldwide</strong> including <strong>Harvard University (USA)</strong>, Saudi Arabia, Central Railway &amp; 2 firms scaled</div>
                     </div>
                     <div class="hero-hl-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>
-                        <div><strong>10 SGPA (93%) BTech CSE:</strong> VVPIET Solapur · 7.5 CGPA · Zero backlogs across all 8 semesters.</div>
+                        <div>Scored <strong>10 SGPA (93%)</strong> in final sem BTech CSE at VVPIET Solapur with <strong>7.5 CGPA</strong> and zero backlogs across 8 sems</div>
                     </div>
                     <div class="hero-hl-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
-                        <div><strong><a href="https://shadow.yahya.in" target="_blank">Shadow Browser</a> Creator:</strong> Privacy-first Android browser with 98%+ ad blocking &amp; 24 features.</div>
+                        <div>Created own <a href="https://shadow.yahya.in" target="_blank">Shadow Browser</a> app with <strong>98%+ ad blocking</strong>, tracker protection &amp; <strong>24 privacy features</strong></div>
                     </div>
                     <div class="hero-hl-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                        <div><strong><a href="https://linkal.in" target="_blank">Linkal AI</a> Scale:</strong> 1-min builder used by 300+ businesses &amp; hotels; designed for 10M+ sites.</div>
+                        <div>Built <a href="https://linkal.in" target="_blank">Linkal AI</a> 1-min website builder used by <strong>300+ businesses &amp; hotels</strong> and built to scale for <strong>10M+ sites</strong></div>
                     </div>
                 </div>
 
                 <div class="hero-scale-box">
                     <div><strong>SaaS &amp; Scaling:</strong> With full-stack &amp; AI expertise across all domains, I scale SaaS products through engineering, research &amp; business development.</div>
                     <div><strong>Become a Business Partner:</strong> Yahya and team handle the Tech; you lead all the Business Operations.</div>
+                </div>
+            </div>
+
+            <!-- EXPERIENCE SECTION ON MAIN PAGE -->
+            <div class="sec-title">
+                <div>
+                    <span class="sec-kicker">Career &amp; Companies</span>
+                    <h2>Experience</h2>
+                </div>
+                <button type="button" class="sec-title-link" onclick="showSection('about')">Full Bio &amp; Education →</button>
+            </div>
+
+            <div class="exp-list">
+                <div class="exp-card">
+                    <div class="exp-card-top">
+                        <div>
+                            <div class="exp-role-title">Chief Technology Officer (CTO)</div>
+                            <div class="exp-org-row">
+                                <span>Citizen Softwares Pvt. Ltd.</span>
+                                <a href="https://citizensoftwares.com" target="_blank" rel="noopener noreferrer">citizensoftwares.com ↗</a>
+                            </div>
+                        </div>
+                        <div class="exp-meta-right">
+                            <span class="exp-type-badge job">Role · CTO</span>
+                            <span class="exp-period">2026 – Present</span>
+                        </div>
+                    </div>
+                    <p class="exp-desc">Leading technology &amp; product engineering for School ERP and mobile apps across 8 districts in Karnataka &amp; Maharashtra (live bus tracking, homework, attendance) and mobile software for civil builders.</p>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-card-top">
+                        <div>
+                            <div class="exp-role-title">Founder</div>
+                            <div class="exp-org-row">
+                                <span>Linkal AI</span>
+                                <a href="https://linkal.in" target="_blank" rel="noopener noreferrer">linkal.in ↗</a>
+                            </div>
+                        </div>
+                        <div class="exp-meta-right">
+                            <span class="exp-type-badge">Founder</span>
+                            <span class="exp-period">Present</span>
+                        </div>
+                    </div>
+                    <p class="exp-desc">Created India's 1-minute website builder with free domains &amp; instant hosting, used by 300+ businesses, hotels &amp; students and architected for 10M+ websites &amp; subdomains.</p>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-card-top">
+                        <div>
+                            <div class="exp-role-title">Founder &amp; Lead Engineer</div>
+                            <div class="exp-org-row">
+                                <span>Dominal Technology</span>
+                                <a href="https://dominal.in" target="_blank" rel="noopener noreferrer">dominal.in ↗</a>
+                            </div>
+                        </div>
+                        <div class="exp-meta-right">
+                            <span class="exp-type-badge">Founder</span>
+                            <span class="exp-period">2023 – Present</span>
+                        </div>
+                    </div>
+                    <p class="exp-desc">Founded Dominal Technology and shipped 10+ live AI products, Shadow Browser, and engineering systems for 100+ Indian &amp; international clients (Harvard University USA, Saudi Arabia, Indian Central Railway).</p>
                 </div>
             </div>
 
@@ -1378,15 +1583,15 @@
                 <div class="stat-item"><div class="stat-num">30+</div><div class="stat-label">Live &amp; Client Projects</div></div>
                 <div class="stat-item"><div class="stat-num">15,000+</div><div class="stat-label">PyPI Downloads (pydefine)</div></div>
                 <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Live AI Products</div></div>
-                <div class="stat-item"><div class="stat-num">3 Ventures</div><div class="stat-label">Citizen · Linkal · Dominal</div></div>
+                <div class="stat-item"><div class="stat-num">CTO + 2</div><div class="stat-label">Citizen CTO · Linkal · Dominal</div></div>
                 <div class="stat-item"><div class="stat-num">100+</div><div class="stat-label">Clients (India + Harvard + Saudi)</div></div>
                 <div class="stat-item"><div class="stat-num">10 SGPA</div><div class="stat-label">93% Final Sem (0 Backlogs)</div></div>
             </div>
 
-            <!-- COMPANIES CREATED -->
+            <!-- COMPANIES & LEADERSHIP -->
             <div class="sec-title">
                 <div>
-                    <span class="sec-kicker">Companies Created &amp; CTO Role</span>
+                    <span class="sec-kicker">CTO Role &amp; Companies Created</span>
                     <h2>Ventures &amp; Leadership</h2>
                 </div>
                 <button type="button" class="sec-title-link" onclick="showSection('about')">Full Bio →</button>
@@ -1398,7 +1603,7 @@
                         <div class="company-vec-icon">
                             <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" fill="#ede9fe" stroke="#09090b" stroke-width="1.7"/><path d="M7 10h4M7 14h10" stroke="#5b21b6" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="9" r="2" fill="#10b981" class="vec-float"/></svg>
                         </div>
-                        <span class="company-role-badge">Founder &amp; CTO</span>
+                        <span class="company-role-badge">Chief Technology Officer (CTO)</span>
                     </div>
                     <h3>Citizen Softwares Pvt. Ltd.</h3>
                     <a href="https://citizensoftwares.com" target="_blank" class="company-domain">citizensoftwares.com ↗</a>
@@ -1579,7 +1784,7 @@
                 <div class="contact-cell"><label>Email</label><a href="mailto:yahyabuilds@gmail.com">yahyabuilds@gmail.com</a></div>
                 <div class="contact-cell"><label>Availability</label><span>Available for Full-Time Roles &amp; Freelance</span></div>
                 <div class="contact-cell"><label>Location</label><span>Solapur / Pune, Maharashtra</span></div>
-                <div class="contact-cell"><label>Companies Created</label><span><a href="https://citizensoftwares.com" target="_blank">Citizen Softwares</a> · <a href="https://linkal.in" target="_blank">Linkal AI</a> · <a href="https://dominal.in" target="_blank">Dominal Tech</a></span></div>
+                <div class="contact-cell"><label>CTO &amp; Companies Created</label><span><a href="https://citizensoftwares.com" target="_blank">Citizen Softwares (CTO)</a> · <a href="https://linkal.in" target="_blank">Linkal AI</a> · <a href="https://dominal.in" target="_blank">Dominal Tech</a></span></div>
             </div>
 
         </section>
@@ -2020,7 +2225,7 @@
                     <h4>Yahya Mundewadi</h4>
                     <p>AI, Full-Stack &amp; App Developer · Solapur / Pune, India</p>
                     <div style="font-size:0.8rem; color:var(--accent); margin-top:0.3rem; font-weight:700;">
-                        Founder &amp; CTO @ Citizen Softwares Pvt. Ltd. · Founder @ Linkal AI &amp; Dominal Tech
+                        Chief Technology Officer (CTO) @ Citizen Softwares Pvt. Ltd. · Founder @ Linkal AI &amp; Dominal Tech
                     </div>
                 </div>
             </div>
@@ -2069,8 +2274,8 @@
                 <div class="about-block">
                     <h3>Who I Am</h3>
                     <p>
-                        I'm <strong>Yahya Mundewadi</strong> — an AI, Full-Stack &amp; App Developer. I am the Founder &amp; CTO of <strong>Citizen Softwares Pvt. Ltd.</strong> (<code>citizensoftwares.com</code>), Founder of <strong>Linkal AI</strong> (<code>linkal.in</code>), and Founder of <strong>Dominal Technology</strong> (<code>dominal.in</code>), with <strong>10+ live AI products</strong>.<br /><br />
-                        I built three tech ventures, helped two companies establish and scale their platforms, and served <strong>100+ Indian clients</strong> plus international clients including <strong>Harvard University (USA)</strong> and <strong>Saudi Arabia</strong> (Sari Al Mesk Hotel), as well as the <strong>Indian Central Railway Government</strong>.<br /><br />
+                        I'm <strong>Yahya Mundewadi</strong> — an AI, Full-Stack &amp; App Developer. I am the <strong>Chief Technology Officer (CTO)</strong> of <strong>Citizen Softwares Pvt. Ltd.</strong> (<code>citizensoftwares.com</code>), Founder of <strong>Linkal AI</strong> (<code>linkal.in</code>), and Founder of <strong>Dominal Technology</strong> (<code>dominal.in</code>), with <strong>10+ live AI products</strong>.<br /><br />
+                        I founded two tech ventures, lead engineering as CTO at Citizen Softwares Pvt. Ltd., helped firms establish and scale their platforms, and served <strong>100+ Indian clients</strong> plus international clients including <strong>Harvard University (USA)</strong> and <strong>Saudi Arabia</strong> (Sari Al Mesk Hotel), as well as the <strong>Indian Central Railway Government</strong>.<br /><br />
                         I published <strong>pydefine</strong> on PyPI (15,000+ downloads worldwide) and completed BTech CSE at VVPIET Solapur with <strong>7.5 CGPA, zero backlogs across all 8 semesters</strong>, and <strong>10 SGPA (93%)</strong> in my final semester.
                     </p>
                 </div>
@@ -2078,7 +2283,7 @@
                 <div class="about-block">
                     <h3>Experience &amp; Education</h3>
                     <div class="timeline">
-                        <div class="timeline-item"><div class="tl-year">2026–Now</div><div><div class="tl-title">Founder &amp; CTO — Citizen Softwares Pvt. Ltd.</div><div class="tl-sub">citizensoftwares.com · 8-District School ERP &amp; Civil Builders Mobile App</div></div></div>
+                        <div class="timeline-item"><div class="tl-year">2026–Now</div><div><div class="tl-title">Chief Technology Officer (CTO) — Citizen Softwares Pvt. Ltd.</div><div class="tl-sub">citizensoftwares.com · 8-District School ERP &amp; Civil Builders Mobile App</div></div></div>
                         <div class="timeline-item"><div class="tl-year">Present</div><div><div class="tl-title">Founder — Linkal AI (linkal.in)</div><div class="tl-sub">1-min website builder · 300+ businesses/hotels · 10M+ architecture</div></div></div>
                         <div class="timeline-item"><div class="tl-year">2023–Now</div><div><div class="tl-title">Founder &amp; Lead Engineer — Dominal Technology</div><div class="tl-sub">10+ AI products, Shadow Browser, 100+ Indian &amp; international clients</div></div></div>
                         <div class="timeline-item"><div class="tl-year">2024</div><div><div class="tl-title">Android Development Intern — AcmeGrade</div><div class="tl-sub">Mar–Jul 2024 · Native Java, Kotlin, XML &amp; MVVM</div></div></div>
@@ -2131,8 +2336,8 @@
                 </div>
 
                 <div class="achievement-item">
-                    <div class="ach-illust-box"><img src="assets/illustrations/ach-cto.jpg" alt="Founder and CTO at Citizen Softwares Pvt. Ltd." class="ach-illust-img" loading="lazy" /></div>
-                    <div><div class="ach-title">Founder &amp; CTO — Citizen Softwares Pvt. Ltd.</div><div class="ach-desc">Scaled School ERP &amp; mobile app across 8 districts in Karnataka &amp; Maharashtra + Civil Builders mobile software.</div><div class="ach-year"><a href="https://citizensoftwares.com" target="_blank">citizensoftwares.com</a></div></div>
+                    <div class="ach-illust-box"><img src="assets/illustrations/ach-cto.jpg" alt="Chief Technology Officer at Citizen Softwares Pvt. Ltd." class="ach-illust-img" loading="lazy" /></div>
+                    <div><div class="ach-title">Chief Technology Officer (CTO) — Citizen Softwares Pvt. Ltd.</div><div class="ach-desc">Scaled School ERP &amp; mobile app across 8 districts in Karnataka &amp; Maharashtra + Civil Builders mobile software.</div><div class="ach-year"><a href="https://citizensoftwares.com" target="_blank">citizensoftwares.com</a></div></div>
                 </div>
 
                 <div class="achievement-item">
@@ -2167,7 +2372,7 @@
 
                 <div class="achievement-item">
                     <div class="ach-illust-box"><img src="assets/illustrations/ach-ventures.jpg" alt="Built 3 Tech Firms and 10+ Live AI Products" class="ach-illust-img" loading="lazy" /></div>
-                    <div><div class="ach-title">Built 3 Tech Firms &amp; 10+ Live AI Products</div><div class="ach-desc">Founded Dominal Technology, Citizen Softwares Pvt. Ltd. &amp; Linkal AI; helped two firms scale tech platforms.</div><div class="ach-year">2023–2026 · Startup Founder</div></div>
+                    <div><div class="ach-title">CTO &amp; Built 2 Tech Firms + 10+ Live AI Products</div><div class="ach-desc">Founded Dominal Technology &amp; Linkal AI, serve as CTO at Citizen Softwares Pvt. Ltd., and helped firms scale tech platforms.</div><div class="ach-year">2023–2026 · Startup Founder &amp; CTO</div></div>
                 </div>
 
                 <div class="achievement-item">
@@ -2233,7 +2438,7 @@
             blog8: { tag: 'E-Commerce · AI', title: 'Adding an AI Cam Feature to Walltone.in', content: `<p>Letting customers virtually preview handmade wall art on their actual room wall in the browser before purchasing.</p><a href="https://walltone.in" target="_blank" class="blog-popup-link">walltone.in ↗</a>` },
             blog9: { tag: 'Tips · Full Stack', title: '5 Things Every Dev Must Do Before Shipping', content: `<ul><li>Test on a real mid-range Android phone</li><li>Use environment variables from day one</li><li>Handle rate limits &amp; errors gracefully</li><li>Check mobile layout strictly</li><li>Watch a real user test your app</li></ul>` },
             blog10: { tag: 'Supabase · Backend', title: 'Supabase in Real Projects: Production Lessons', content: `<ul><li>Enable Row-Level Security (RLS) on every table</li><li>Configure storage bucket policies</li><li>Keep service-role keys strictly server-side</li></ul>` },
-            blog11: { tag: 'Career · Leadership', title: 'From T&amp;P Coordinator to CTO &amp; Founder', content: `<p>Managing campus placements at VVPIET while shipping real software led to founding Citizen Softwares Pvt. Ltd., Linkal AI, and serving 100+ clients globally.</p><a href="https://www.linkedin.com/in/yahyamundewadi" target="_blank" class="blog-popup-link">LinkedIn ↗</a>` },
+            blog11: { tag: 'Career · Leadership', title: 'From T&amp;P Coordinator to CTO &amp; Founder', content: `<p>Managing campus placements at VVPIET while shipping real software led to serving as CTO at Citizen Softwares Pvt. Ltd., founding Linkal AI &amp; Dominal Tech, and serving 100+ clients globally.</p><a href="https://www.linkedin.com/in/yahyamundewadi" target="_blank" class="blog-popup-link">LinkedIn ↗</a>` },
             blog12: { tag: 'Android · Kotlin', title: 'Kotlin Tips From Building Shadow Browser', content: `<p>Explicit WebViewClient SSL handling, Kotlin coroutines on background threads, back-stack handling, and updatable ad-block lists.</p><a href="https://shadow.yahya.in" target="_blank" class="blog-popup-link">shadow.yahya.in ↗</a>` }
         };
 
