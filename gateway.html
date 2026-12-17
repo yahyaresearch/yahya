@@ -5,6 +5,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cashfree Payment Gateway Integration — Live Demo | Yahya Mundewadi</title>
+    <meta name="application-name" content="Yahya Mundewadi" />
+    <meta property="og:site_name" content="Yahya Mundewadi" />
+    <meta property="og:image" content="https://yahya.in/YahuFlowLogo.png" />
     <meta name="description"
         content="We can help you integrate payment gateway to your website or e-commerce store using Cashfree Payments gateway (cashfree.com). Live checkout demo and fast integration setup." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +18,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png" />
+    <link rel="icon" type="image/png" href="YahuFlowLogo.png" />
+    <link rel="shortcut icon" href="favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="favicon-192x192.png" />
     <script>
         if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
             window.addEventListener('load', () => {
@@ -110,6 +117,15 @@
             color: var(--text);
             text-decoration: none;
             white-space: nowrap;
+        }
+
+        .nav-logo-img {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
         }
 
         .nav-logo-mark {
@@ -616,7 +632,7 @@
     <div class="nav-wrap">
         <nav class="navbar">
             <a href="index.html" class="nav-logo">
-                <span class="nav-logo-mark">Y</span>
+                <img src="YahuFlowLogo.png" alt="Yahya Mundewadi Logo" class="nav-logo-img" />
                 <span>Yahya Mundewadi</span>
             </a>
             <div class="nav-links">
@@ -645,7 +661,7 @@
     <!-- Mobile Menu Drawer (Side half of screen) -->
     <div class="mobile-menu-drawer" id="mobileMenu">
         <div class="mobile-menu-header">
-            <a href="index.html" class="mobile-menu-logo"><span>//</span> yahya.in</a>
+            <a href="index.html" class="mobile-menu-logo" style="display:inline-flex; align-items:center; gap:0.5rem;"><img src="YahuFlowLogo.png" alt="Yahya Mundewadi Logo" class="nav-logo-img" style="width:24px; height:24px; border-radius:6px;" /> Yahya Mundewadi</a>
             <button class="mobile-menu-close" onclick="closeMobileMenu()" aria-label="Close menu">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <line x1="18" y1="6" x2="6" y2="18"></line>

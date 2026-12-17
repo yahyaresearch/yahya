@@ -5,11 +5,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Yahya Mundewadi — AI, Full Stack &amp; App Developer | CTO &amp; Founder</title>
+    <link rel="canonical" href="https://yahya.in/" />
+    <meta name="application-name" content="Yahya Mundewadi" />
+    <meta name="apple-mobile-web-app-title" content="Yahya Mundewadi" />
     <meta name="description"
         content="Yahya Mundewadi — AI, Full Stack &amp; App Developer. Chief Technology Officer (CTO) at Citizen Softwares Pvt. Ltd., Founder of Linkal AI &amp; Dominal Technology. 10+ live AI products, 15,000+ PyPI downloads (pydefine), 100+ clients worldwide." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yahya Mundewadi" />
     <meta property="og:title" content="Yahya Mundewadi — AI, Full Stack &amp; App Developer | CTO &amp; Founder" />
     <meta property="og:description" content="Available for Full-Time Roles &amp; Freelance. Building AI products, SaaS ERP/CRM systems, mobile apps &amp; websites." />
-    <meta property="og:url" content="https://yahya.in" />
+    <meta property="og:url" content="https://yahya.in/" />
+    <meta property="og:image" content="https://yahya.in/YahuFlowLogo.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Yahya Mundewadi — AI, Full Stack &amp; App Developer | CTO &amp; Founder" />
+    <meta name="twitter:description" content="Available for Full-Time Roles &amp; Freelance. Building AI products, SaaS ERP/CRM systems, mobile apps &amp; websites." />
+    <meta name="twitter:image" content="https://yahya.in/YahuFlowLogo.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://yahya.in/#website",
+          "name": "Yahya Mundewadi",
+          "alternateName": ["Yahya", "yahya.in"],
+          "url": "https://yahya.in/",
+          "publisher": { "@id": "https://yahya.in/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://yahya.in/#person",
+          "name": "Yahya Mundewadi",
+          "url": "https://yahya.in/",
+          "image": "https://yahya.in/YahuFlowLogo.png",
+          "jobTitle": "Chief Technology Officer (CTO) & Software Founder",
+          "sameAs": [
+            "https://www.linkedin.com/in/yahyamundewadi",
+            "https://github.com/mdyahhya",
+            "https://pypi.org/project/pydefine/"
+          ]
+        }
+      ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,7 +64,11 @@
             document.head.appendChild(baseEl);
         }
     </script>
-    <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png" />
+    <link rel="icon" type="image/png" href="YahuFlowLogo.png" />
+    <link rel="shortcut icon" href="favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="favicon-192x192.png" />
     <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#09090b" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -163,6 +205,15 @@
             letter-spacing: -0.02em;
             white-space: nowrap;
             min-width: 0;
+        }
+
+        .nav-logo-img {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
         }
 
         .nav-logo-mark {
@@ -1325,7 +1376,7 @@
     <div class="nav-wrap">
         <nav>
             <a href="#" class="nav-logo" onclick="showSection('profile'); return false;">
-                <span class="nav-logo-mark">Y</span>
+                <img src="YahuFlowLogo.png" alt="Yahya Mundewadi Logo" class="nav-logo-img" />
                 <span>Yahya Mundewadi</span>
             </a>
 
@@ -1358,7 +1409,10 @@
     <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" onclick="closeMobileMenu()"></div>
     <div class="mobile-menu-drawer" id="mobileMenu">
         <div class="mobile-drawer-head">
-            <span style="font-family:var(--display); font-weight:700;">Menu</span>
+            <span style="display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--display); font-weight:700;">
+                <img src="YahuFlowLogo.png" alt="Yahya Mundewadi Logo" class="nav-logo-img" style="width:24px; height:24px; border-radius:6px;" />
+                <span>Yahya Mundewadi</span>
+            </span>
             <button type="button" onclick="closeMobileMenu()" style="border:1px solid var(--border); background:#f4f4f5; width:30px; height:30px; border-radius:50%; cursor:pointer; font-weight:700;">✕</button>
         </div>
         <button class="nav-btn" onclick="showSection('profile')">Profile</button>
@@ -2403,7 +2457,7 @@
     </div>
 
     <footer class="site-footer">
-        <strong>Yahya Mundewadi</strong> · AI, Full Stack &amp; App Developer · <a href="https://citizensoftwares.com" target="_blank">Citizen Softwares Pvt. Ltd.</a> · <a href="https://linkal.in" target="_blank">Linkal AI</a> · <a href="https://dominal.in" target="_blank">Dominal Tech</a> · <a href="CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf">Download CV</a>
+        <img src="YahuFlowLogo.png" alt="Yahya Mundewadi Logo" style="width:20px; height:20px; border-radius:5px; vertical-align:middle; margin-right:6px;" /><strong>Yahya Mundewadi</strong> · AI, Full Stack &amp; App Developer · <a href="https://citizensoftwares.com" target="_blank">Citizen Softwares Pvt. Ltd.</a> · <a href="https://linkal.in" target="_blank">Linkal AI</a> · <a href="https://dominal.in" target="_blank">Dominal Tech</a> · <a href="CV_YahyaM.pdf" download="Yahya_Mundewadi_CV.pdf">Download CV</a>
     </footer>
 
     <!-- ── BLOG POPUP MODAL ────────────────────────────────────────────── -->

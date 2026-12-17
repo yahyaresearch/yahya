@@ -63,8 +63,8 @@ self.addEventListener('push', (event) => {
     const title = data.title || '📅 New Appointment Request';
     const options = {
         body: data.body || 'New booking inquiry received on yahya.in',
-        icon: '/favicon.jpg',
-        badge: '/favicon.jpg',
+        icon: '/favicon-192x192.png',
+        badge: '/favicon-192x192.png',
         vibrate: [250, 100, 250, 100, 250],
         data: {
             url: data.url || '/#admin'
