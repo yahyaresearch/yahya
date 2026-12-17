@@ -73,14 +73,18 @@
         }
 
         .nav-wrap {
-            position: sticky;
+            position: fixed;
             top: 12px;
+            left: 0;
+            right: 0;
             z-index: 1000;
             padding: 0 1rem;
             width: 100%;
+            pointer-events: none;
         }
 
         .navbar {
+            pointer-events: auto;
             max-width: 1120px;
             margin: 0 auto;
             height: 58px;
@@ -156,7 +160,7 @@
         .container {
             max-width: 900px;
             margin: 0 auto;
-            padding: 2rem 1.25rem 4rem;
+            padding: calc(70px + 1.5rem) 1.25rem 4rem;
         }
 
         .success-card {
